@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RS-19 — Desk Calculator</title>
+<meta name="description" content="A basic calculator built with HTML, CSS and JavaScript, styled like a physical retro desk calculator.">
+
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="stage">
+
+  <div class="calc" role="group" aria-label="Calculator">
+
+    <div class="calc-brand">
+      <span class="brand-name">RS<span class="dash">-</span>19</span>
+      <span class="brand-sub">DESK CALCULATOR · EST. 2007</span>
+    </div>
+
+    <div class="screen">
+      <div class="screen-tags">
+        <span>SOLAR + BATTERY</span>
+        <span id="operatorTag" class="op-tag"></span>
+      </div>
+      <div class="screen-display" id="display" aria-live="polite">0</div>
+      <div class="screen-sub" id="expression">&nbsp;</div>
+    </div>
+
+    <div class="keys">
+      <button class="key key--fn" data-action="all-clear">AC</button>
+      <button class="key key--fn" data-action="backspace" aria-label="Backspace">⌫</button>
+      <button class="key key--fn" data-action="percent">%</button>
+      <button class="key key--op" data-action="operator" data-op="÷">÷</button>
+
+      <button class="key key--num" data-num="7">7</button>
+      <button class="key key--num" data-num="8">8</button>
+      <button class="key key--num" data-num="9">9</button>
+      <button class="key key--op" data-action="operator" data-op="×">×</button>
+
+      <button class="key key--num" data-num="4">4</button>
+      <button class="key key--num" data-num="5">5</button>
+      <button class="key key--num" data-num="6">6</button>
+      <button class="key key--op" data-action="operator" data-op="−">−</button>
+
+      <button class="key key--num" data-num="1">1</button>
+      <button class="key key--num" data-num="2">2</button>
+      <button class="key key--num" data-num="3">3</button>
+      <button class="key key--op" data-action="operator" data-op="+">+</button>
+
+      <button class="key key--fn" data-action="sign">±</button>
+      <button class="key key--num" data-num="0">0</button>
+      <button class="key key--num" data-action="decimal">.</button>
+      <button class="key key--eq" data-action="equals">=</button>
+    </div>
+
+    <p class="calc-hint">Keyboard works too — numbers, <kbd>+ − × / </kbd> (or <kbd>*</kbd> <kbd>/</kbd>), <kbd>Enter</kbd>, <kbd>Backspace</kbd>, <kbd>Esc</kbd></p>
+  </div>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

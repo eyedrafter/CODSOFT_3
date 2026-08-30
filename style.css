@@ -1,0 +1,181 @@
+/* =========================================================
+   RS-19 — Desk Calculator
+   Theme: physical retro calculator, charcoal body + LCD screen
+   Fonts: Chakra Petch (brand/display), IBM Plex Mono (screen/keys)
+   ========================================================= */
+
+:root {
+  --stage: #1d1e21;
+  --dot: rgba(255, 255, 255, 0.05);
+
+  --body: #2b2e33;
+  --body-dark: #232529;
+  --body-light: #383c42;
+
+  --screen-bg: #c7d4c2;
+  --screen-ink: #17241a;
+  --screen-sub: #46543f;
+
+  --key-num: #edeae3;
+  --key-num-ink: #2b2e33;
+  --key-fn: #5b6470;
+  --key-fn-ink: #f1f2f4;
+  --key-op: #d98f2b;
+  --key-op-ink: #2b1900;
+  --key-eq: #3f9142;
+  --key-eq-ink: #eafff0;
+
+  --font-brand: "Chakra Petch", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(var(--dot) 1.4px, transparent 1.4px) 0 0 / 22px 22px,
+    var(--stage);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+  font-family: var(--font-mono);
+}
+
+.stage { width: 100%; display: flex; justify-content: center; }
+
+/* ---------- calculator body ---------- */
+.calc {
+  width: 100%;
+  max-width: 340px;
+  background: linear-gradient(155deg, var(--body-light), var(--body) 40%, var(--body-dark));
+  border-radius: 26px;
+  padding: 22px 20px 24px;
+  box-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.06) inset,
+    0 30px 60px rgba(0, 0, 0, 0.45),
+    0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.calc-brand {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 2px 6px 14px;
+}
+.brand-name {
+  font-family: var(--font-brand);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #eceeee;
+  letter-spacing: 0.03em;
+}
+.brand-name .dash { color: var(--key-op); }
+.brand-sub {
+  font-size: 0.55rem;
+  letter-spacing: 0.06em;
+  color: #8b9096;
+}
+
+/* ---------- screen ---------- */
+.screen {
+  background: linear-gradient(175deg, #d3ddce, var(--screen-bg));
+  border-radius: 12px;
+  padding: 14px 16px 12px;
+  margin-bottom: 18px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 -1px 0 rgba(255, 255, 255, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+.screen::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,0.035) 0 1px, transparent 1px 3px);
+  pointer-events: none;
+}
+.screen-tags {
+  display: flex; justify-content: space-between;
+  font-size: 0.55rem; letter-spacing: 0.05em;
+  color: var(--screen-sub); margin-bottom: 6px;
+}
+.op-tag { font-weight: 600; min-height: 1em; }
+.screen-display {
+  font-size: 2.6rem;
+  font-weight: 500;
+  text-align: right;
+  color: var(--screen-ink);
+  letter-spacing: 0.02em;
+  word-break: break-all;
+  line-height: 1.1;
+  text-shadow: 0 0 8px rgba(23, 36, 26, 0.18);
+  min-height: 1.2em;
+}
+.screen-sub {
+  text-align: right;
+  font-size: 0.75rem;
+  color: var(--screen-sub);
+  min-height: 1.1em;
+  margin-top: 2px;
+}
+
+/* ---------- keys ---------- */
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.key {
+  border: none;
+  border-radius: 12px;
+  padding: 16px 0;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.28), 0 5px 8px rgba(0, 0, 0, 0.22);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+}
+.key:active {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0.28);
+}
+.key.is-active {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0.28);
+  filter: brightness(1.1);
+}
+.key:hover { filter: brightness(1.06); }
+
+.key--num { background: var(--key-num); color: var(--key-num-ink); }
+.key--fn { background: var(--key-fn); color: var(--key-fn-ink); }
+.key--op { background: var(--key-op); color: var(--key-op-ink); font-size: 1.2rem; }
+.key--eq { background: var(--key-eq); color: var(--key-eq-ink); font-size: 1.2rem; }
+
+.calc-hint {
+  text-align: center;
+  color: #767b82;
+  font-size: 0.66rem;
+  letter-spacing: 0.01em;
+  margin: 16px 4px 2px;
+  line-height: 1.5;
+}
+.calc-hint kbd {
+  font-family: var(--font-mono);
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  padding: 0.05em 0.4em;
+  color: #c7cbd1;
+}
+
+/* ---------- error state ---------- */
+.screen-display.is-error { color: #a8352b; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 380px) {
+  .calc { padding: 18px 14px 20px; border-radius: 20px; }
+  .screen-display { font-size: 2.15rem; }
+  .key { padding: 14px 0; font-size: 0.98rem; }
+}
